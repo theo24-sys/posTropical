@@ -16,8 +16,8 @@ export const menuItemIsTest = (item: { id: string; name: string; isTest?: boolea
  
 // --- SPECIALS / PROMO PRICES ---
 // A special price lives on the menu item itself (menu_items.promo_price) with
-// the window it applies to, so several offers can run at once (Friday drinks
-// and weekend pizza overlap on Sunday) and each expires on its own.
+// the window it applies to, so each day can carry its own offer (Friday
+// shakes, Saturday pizza, Sunday iced coffee) and each expires on its own.
 // `price` always stays the real price, so nothing has to be reset by hand.
 export const effectivePrice = (
   item: Pick<MenuItem, 'price' | 'promoPrice' | 'promoStart' | 'promoEnd'>,

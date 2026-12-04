@@ -18,7 +18,7 @@ All prices are in **KES**. Staff work from phones and tablets, so the whole app 
 - Dine-in (table 1–8) or Take Away, with the table number carried onto the ticket
 - Guest bills saved as **Pending**, then settled by ticking the payment method on the receipt — or resumed later from the active-bills list
 - Receipt printing, including a friendly AI-written message on the bill
-- Day specials (e.g. Friday drinks, weekend pizza) shown with the old price struck through
+- Day specials (e.g. Friday shakes, Saturday pizza, Sunday iced coffee) shown with the old price struck through
 
 **Back office (Admin)**
 - Menu item editor (name, price, category, image, description, stock, low-stock threshold)
@@ -110,13 +110,13 @@ A special price lives on the menu item itself, in four columns on `menu_items`:
 | --- | --- |
 | `promo_price` | the special price |
 | `promo_start` / `promo_end` | the window it applies to (Nairobi time, end exclusive) |
-| `promo_label` | badge text on the tile, e.g. `Friday Iced` |
+| `promo_label` | badge text on the tile, e.g. `Friday Shake` |
 
-Outside the window the normal `price` is charged, so nothing has to be switched back on Monday. Because the window is per item, several offers can run at once — Friday drinks and weekend pizza overlap on Sunday.
+Outside the window the normal `price` is charged, so nothing has to be switched back on Monday. Because the window is per item, each day can carry its own offer — Friday shakes, Saturday pizza, Sunday iced coffee — with no overlap and no one switching prices by hand.
 
 - `DB.getMenuItems()` maps the columns onto `promoPrice` / `promoStart` / `promoEnd` / `promoLabel`.
 - `effectivePrice(item)` in `constants.ts` decides what to charge; `MenuItemCard` shows the special plus the old price struck through, and `addToCart` puts that price on the cart line so subtotal, receipt, transactions and eTIMS totals all agree.
-- `specials_setup.sql` creates the columns, splits the combined vanilla/strawberry/chocolate shake into three items, and sets the current weekend's prices. Re-run it (with new dates) for the next weekend.
+- `specials_setup.sql` creates the columns, splits the combined vanilla/strawberry/chocolate shake into three items, and sets the current week's offers (Friday shakes, Saturday pizza, Sunday iced coffee). Re-run it with new dates each week.
 
 ## Run locally
 
