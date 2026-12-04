@@ -14,6 +14,29 @@ export const cartIsTestOnly = (items: { id: string; name: string }[]) =>
 export const menuItemIsTest = (item: { id: string; name: string; isTest?: boolean }) =>
   !!item.isTest || isTestItem(item.id) || isTestItem(item.name);
  
+// --- SPECIALS / PROMO PRICES ---
+// A special price lives on the menu item itself (menu_items.promo_price) with
+// the window it applies to, so several offers can run at once (Friday drinks
+// and weekend pizza overlap on Sunday) and each expires on its own.
+// `price` always stays the real price, so nothing has to be reset by hand.
+export const effectivePrice = (
+  item: Pick<MenuItem, 'price' | 'promoPrice' | 'promoStart' | 'promoEnd'>,
+  now: Date = new Date()
+): number => {
+  if (item.promoPrice == null) return item.price;
+  const start = item.promoStart ? new Date(item.promoStart).getTime() : -Infinity;
+  const end = item.promoEnd ? new Date(item.promoEnd).getTime() : Infinity;
+  const t = now.getTime();
+  if (Number.isNaN(start) || Number.isNaN(end) || t < start || t >= end) return item.price;
+  return item.promoPrice;
+};
+
+// True only when a special is running AND it is actually cheaper.
+export const hasSpecial = (
+  item: Pick<MenuItem, 'price' | 'promoPrice' | 'promoStart' | 'promoEnd'>,
+  now: Date = new Date()
+) => effectivePrice(item, now) < item.price;
+
 // --- BRANDING ---
 export const LOGO_URL = "https://i.ibb.co/9mh7YqNf/logo-png.png";
 export const FALLBACK_LOGO_URL = "https://cdn-icons-png.flaticon.com/512/751/751621.png";
@@ -347,7 +370,9 @@ export const MENU_ITEMS: MenuItem[] = [
   { id: 'ice_mat_frap', name: 'Mango/Strawberry Matcha Latte', price: 500, category: Category.ICED_COFFEE, image: 'https://images.unsplash.com/photo-1536555198118-21915ea621fa?auto=format&fit=crop&w=600&q=80', stock: 50, lowStockThreshold: 10 },
  
   // ================= SHAKES =================
-  { id: 'sh_flav', name: 'Vanilla/Strawberry/Chocolate Shake', price: 450, category: Category.SHAKES, image: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=600&q=80', stock: 40, lowStockThreshold: 10 },
+  { id: 'sh_van', name: 'Vanilla Shake', price: 450, category: Category.SHAKES, image: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=600&q=80', description: 'Vanilla ice cream blended with chilled milk.', stock: 40, lowStockThreshold: 10 },
+  { id: 'sh_straw', name: 'Strawberry Shake', price: 450, category: Category.SHAKES, image: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=600&q=80', description: 'Strawberry ice cream blended with chilled milk.', stock: 40, lowStockThreshold: 10 },
+  { id: 'sh_choc', name: 'Chocolate Shake', price: 450, category: Category.SHAKES, image: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=600&q=80', description: 'Chocolate ice cream blended with chilled milk.', stock: 40, lowStockThreshold: 10 },
   { id: 'sh_ban', name: 'Banana Shake', price: 470, category: Category.SHAKES, image: 'https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?auto=format&fit=crop&w=600&q=80', description: 'Creamy and smooth fresh banana blended with milk and vanilla ice cream for a naturally sweet, refreshing treat', stock: 40, lowStockThreshold: 10 },
   { id: 'sh_ore', name: 'Oreo Shake', price: 500, category: Category.SHAKES, image: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80', stock: 40, lowStockThreshold: 10 },
   { id: 'sh_esp', name: 'Espresso Shake', price: 500, category: Category.SHAKES, image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80', stock: 40, lowStockThreshold: 10 },
@@ -443,6 +468,7 @@ export const REMOVED_MENU_ITEM_IDS: string[] = [
   'sm_coffee',  // Creamy Coffee Smoothie
   'lem_kiwi',   // Flavored Kiwi Lemonade
   'mn_ctik',    // Spicy Chicken Tikka
+  'sh_flav',    // Vanilla/Strawberry/Chocolate Shake (split into sh_van, sh_straw, sh_choc)
 ];
 
 export const MOCK_TRANSACTIONS: SaleTransaction[] = [];

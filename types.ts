@@ -76,6 +76,12 @@ export interface MenuItem {
   name: string;
   price: number;
   category: Category;
+  // Special price for a date window (timestamps in Nairobi time). Null or
+  // omitted means no special, so the normal `price` is charged.
+  promoPrice?: number | null;
+  promoStart?: string | null; // ISO timestamp, inclusive
+  promoEnd?: string | null; // ISO timestamp, exclusive
+  promoLabel?: string | null;
   image: string;
   description?: string;
   stock: number;

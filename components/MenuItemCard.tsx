@@ -1,8 +1,7 @@
-
 import React, { useState } from 'react';
 import { MenuItem } from '../types';
-import { CURRENCY } from '../constants';
-import { Plus, Check, UtensilsCrossed, FlaskConical } from 'lucide-react';
+import { CURRENCY, effectivePrice, hasSpecial } from '../constants';
+import { Plus, Check, UtensilsCrossed, FlaskConical, Tag } from 'lucide-react';
 
 interface MenuItemCardProps {
   item: MenuItem;
@@ -12,6 +11,9 @@ interface MenuItemCardProps {
 export const MenuItemCard: React.FC<MenuItemCardProps> = ({ item, onAdd }) => {
   const [isAdded, setIsAdded] = useState(false);
   const [imgError, setImgError] = useState(false);
+
+  const price = effectivePrice(item);
+  const onSpecial = hasSpecial(item);
 
   const handleAdd = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -32,6 +34,11 @@ export const MenuItemCard: React.FC<MenuItemCardProps> = ({ item, onAdd }) => {
         {item.isTest && (
           <span className="absolute top-2 left-2 z-10 bg-gray-800/90 text-white px-2.5 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest flex items-center gap-1 shadow-md">
             <FlaskConical size={10} /> Test
+          </span>
+        )}
+        {onSpecial && (
+          <span className="absolute top-2 right-2 z-10 bg-[#0d9488] text-white px-2.5 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest flex items-center gap-1 shadow-md">
+            <Tag size={10} /> {item.promoLabel || 'Special'}
           </span>
         )}
         {!imgError ? (
@@ -58,11 +65,16 @@ export const MenuItemCard: React.FC<MenuItemCardProps> = ({ item, onAdd }) => {
         <h3 className="font-black text-[#4B3621] text-base leading-tight line-clamp-2 mb-3 h-10 overflow-hidden">
           {item.name}
         </h3>
-        <div className="mt-auto flex justify-start">
+        <div className="mt-auto flex items-center gap-2">
           <div className="bg-[#ccfbf1] text-[#0d9488] px-3 py-1.5 rounded-xl border border-[#99f6e4]/20 flex items-center gap-1 shrink-0">
              <span className="text-[10px] font-black uppercase tracking-wider">{CURRENCY}</span>
-             <span className="text-base font-black">{item.price.toLocaleString()}</span>
+             <span className="text-base font-black">{price.toLocaleString()}</span>
           </div>
+          {onSpecial && (
+            <span className="text-xs font-bold text-gray-400 line-through">
+              {item.price.toLocaleString()}
+            </span>
+          )}
         </div>
       </div>
     </div>

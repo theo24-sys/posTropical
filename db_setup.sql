@@ -1,3 +1,6 @@
+-- Reseeds the whole menu. NOTE: this deletes every row, including the
+-- promo_price / promo_start / promo_end / promo_label specials. Run
+-- specials_setup.sql again afterwards to put the current specials back.
 DELETE FROM public.menu_items;
 
 INSERT INTO public.menu_items (id, name, price, category, description, stock, low_stock_threshold, image) VALUES
@@ -39,7 +42,9 @@ INSERT INTO public.menu_items (id, name, price, category, description, stock, lo
 ('ice_mat_frap', 'Mango/Strawberry Matcha Latte', 500, 'ICED COFFEE', 'Matcha latte with fresh mango or strawberry.', 50, 10, 'https://images.unsplash.com/photo-1536555198118-21915ea621fa?auto=format&fit=crop&w=600&q=80'),
 
 -- SHAKES
-('sh_flav', 'Vanilla/Strawberry/Chocolate Shake', 450, 'SHAKES', 'Ice-cream flavors blended with chilled milk.', 40, 10, 'https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=600&q=80'),
+('sh_van', 'Vanilla Shake', 450, 'SHAKES', 'Vanilla ice cream blended with chilled milk.', 40, 10, 'https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=600&q=80'),
+('sh_straw', 'Strawberry Shake', 450, 'SHAKES', 'Strawberry ice cream blended with chilled milk.', 40, 10, 'https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=600&q=80'),
+('sh_choc', 'Chocolate Shake', 450, 'SHAKES', 'Chocolate ice cream blended with chilled milk.', 40, 10, 'https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=600&q=80'),
 ('sh_ban', 'Banana Shake', 470, 'SHAKES', 'Creamy and smooth fresh banana blended with milk and vanilla ice cream for a naturally sweet, refreshing treat.', 40, 10, 'https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?auto=format&fit=crop&w=600&q=80'),
 ('sh_ore', 'Oreo Shake', 500, 'SHAKES', 'Crushed Oreo cookies, vanilla ice cream, chilled milk.', 40, 10, 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80'),
 ('sh_esp', 'Espresso Shake', 500, 'SHAKES', 'Espresso, vanilla ice cream, chilled milk.', 40, 10, 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80'),

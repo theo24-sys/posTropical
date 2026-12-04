@@ -109,6 +109,10 @@ export const DB = {
     return data.map((item: any) => ({
       ...item,
       lowStockThreshold: item.low_stock_threshold || item.lowStockThreshold || 0,
+      promoPrice: item.promo_price ?? null,
+      promoStart: item.promo_start ?? null,
+      promoEnd: item.promo_end ?? null,
+      promoLabel: item.promo_label ?? null,
     }));
   },
 
@@ -122,6 +126,8 @@ export const DB = {
       description: item.description,
       stock: item.stock,
       low_stock_threshold: item.lowStockThreshold,
+      // promo_* columns are intentionally not written here, so renaming an item
+      // or changing its regular price never wipes a special that is running.
       digitax_item_id: item.digitax_item_id,
       item_class_code: item.item_class_code,
       package_unit_code: item.package_unit_code,

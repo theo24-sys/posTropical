@@ -1,7 +1,7 @@
 import React, { useState, useCallback, useEffect, useMemo } from 'react';
 import { Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import { Category, MenuItem, CartItem, ReceiptData, PaymentMethod, User, SaleTransaction, Expense, AuditLog, InventoryItem, StockCount, CountItem } from './types';
-import { LOGO_URL, KITCHEN_RECIPES, INITIAL_USERS, MENU_ITEMS, cartIsTestOnly, menuItemIsTest } from './constants';
+import { LOGO_URL, KITCHEN_RECIPES, INITIAL_USERS, MENU_ITEMS, cartIsTestOnly, menuItemIsTest, effectivePrice } from './constants';
 import { SEED_COUNT_ITEMS, COUNT_SEED_VERSION } from './constants/stockCounts';
 import { MenuItemCard } from './components/MenuItemCard';
 import { CartSidebar } from './components/CartSidebar';
@@ -360,11 +360,14 @@ const App: React.FC = () => {
   }, [fetchData]);
 
   const addToCart = useCallback((item: MenuItem) => {
+    // The running special (if any) is charged on the cart line, so subtotal,
+    // receipt, transactions and eTIMS totals all follow without changes.
+    const price = effectivePrice(item);
     setCart(prev => {
       const existing = prev.find(i => i.id === item.id);
       return existing
         ? prev.map(i => i.id === item.id ? { ...i, quantity: i.quantity + 1 } : i)
-        : [...prev, { ...item, quantity: 1 }];
+        : [...prev, { ...item, price, quantity: 1 }];
     });
   }, []);
 
